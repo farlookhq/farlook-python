@@ -1,22 +1,20 @@
-![Farlook](https://raw.githubusercontent.com/farlookhq/farlook-python/main/banner.png)
+<p align="center">
+  <a href="https://farlook.dev"><img src="https://raw.githubusercontent.com/farlookhq/farlook-python/main/banner.png" width="100%" alt="Farlook"></a>
+</p>
 
-# Farlook for Python
+<h1 align="center">Farlook for Python</h1>
 
-Search the web, turn pages into Markdown, and build reports with source links from Python.
+<p align="center">Search the web, extract clean Markdown and generate reports with cited sources.</p>
 
-**Python 3.10+** · [API reference](https://farlook.dev/docs/search) · [Client methods](farlook/__init__.py) · [Releases](https://github.com/farlookhq/farlook-python/releases) · [Other SDKs](https://farlook.dev/docs/sdks)
+<p align="center">
+  <img alt="Farlook: SDK" src="https://img.shields.io/badge/Farlook-SDK-315bff?style=flat-square&amp;labelColor=101830">
+  <img alt="Requires: Python 3.10+" src="https://img.shields.io/badge/Requires-Python%203.10%2B-273663?style=flat-square&amp;labelColor=101830">
+  <a href="https://farlook.dev/dashboard/keys"><img alt="Get an API key" src="https://img.shields.io/badge/Get_an_API_key-315bff?style=flat-square"></a>
+</p>
 
-## Connect your workspace
+<p align="center"><a href="#install">Quickstart</a> &nbsp;·&nbsp; <a href="farlook/__init__.py">Client reference</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/search">API docs</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/releases">Releases</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/sdks">All SDKs</a></p>
 
-Create a [workspace key](https://farlook.dev/dashboard/keys) with the `usage` scope.
-The first example reads your remaining credits without spending any.
-
-```bash
-export FARLOOK_BASE_URL="https://farlook.dev"
-export FARLOOK_API_KEY="your-workspace-key"
-```
-
-Keep the key on your server. The client adds `/v1` to the base URL.
+---
 
 ## Install
 
@@ -24,7 +22,21 @@ Keep the key on your server. The client adds `/v1` to the base URL.
 python -m pip install https://github.com/farlookhq/farlook-python/releases/download/v0.1.0/farlook_sdk-0.1.0-py3-none-any.whl
 ```
 
+## Connect your workspace
+
+Create a [workspace key](https://farlook.dev/dashboard/keys) with the `usage` scope, then set these variables in your server environment:
+
+```bash
+export FARLOOK_BASE_URL="https://farlook.dev"
+export FARLOOK_API_KEY="your-workspace-key"
+```
+
+> [!TIP]
+> Use the origin without `/v1`. Keep the key out of browser bundles, mobile apps and source control.
+
 ## Read your balance
+
+Run this first to verify authentication. **Cost: 0 credits.**
 
 ```python
 import os
@@ -59,13 +71,23 @@ Catch `FarlookError` to inspect the HTTP `status` and response `body`.
 | [Track delivery](https://farlook.dev/docs/register-webhook) | `register_webhook` · `webhook_status` | Webhook delivery status |
 | [Check usage](https://farlook.dev/docs/usage) | `usage` · `logs` | Balance and request history |
 
-## Working with jobs
+## From request to report
 
-Save `job.id` from the submission. Poll `job` with that ID and a delay between requests,
-or register a webhook. Read `job.result` on `succeeded`. Stop polling on `failed` or `cancelled`.
-The key needs the `jobs` scope to read a job.
+```mermaid
+flowchart LR
+    A["research"] --> B["job.id"]
+    B --> C["job"]
+    C -->|pending| C
+    C -->|succeeded| D["job.result"]
+    C -->|failed or cancelled| E["Stop"]
+```
 
-## Troubleshooting
+Save the job ID and use a key with the `jobs` scope. Wait between checks or
+[register a webhook](https://farlook.dev/docs/register-webhook) to receive the result.
+The same pattern applies to map, crawl and batch extraction.
+
+<details>
+<summary><strong>Troubleshooting and safe retries</strong></summary>
 
 | HTTP | What to check |
 | --- | --- |
@@ -75,3 +97,11 @@ The key needs the `jobs` scope to read a job.
 
 For retries of the same submission, reuse its `Idempotency-Key` and keep the payload identical.
 Use a fresh key for a new submission. [Error reference](https://farlook.dev/docs/errors)
+
+</details>
+
+---
+
+<p align="center">
+  <a href="https://farlook.dev">Farlook</a> · <a href="https://farlook.dev/pricing">Pricing</a> · <a href="https://github.com/farlookhq/farlook-python/issues">Report an issue</a> · <a href="https://github.com/farlookhq">More integrations</a>
+</p>
