@@ -8,6 +8,13 @@ version = "0.2.0"
 description = "Python client for the Farlook web content API"
 readme = "README.md"
 requires-python = ">=3.10"
+keywords = ["farlook", "web-search", "web-extraction", "crawling"]
+
+[project.urls]
+Homepage = "https://farlook.dev"
+Documentation = "https://farlook.dev/docs/sdks"
+Repository = "https://github.com/farlookhq/farlook-python"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["farlook", "farlook.*"]

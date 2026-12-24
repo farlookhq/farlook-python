@@ -1,17 +1,17 @@
 <p align="center">
-  <a href="https://farlook.dev"><img src="banner.png" width="100%" alt="Farlook for Python"></a>
+  <a href="https://farlook.dev"><img src="https://raw.githubusercontent.com/farlookhq/farlook-python/main/banner.png" width="100%" alt="Farlook for Python"></a>
 </p>
 
 <p align="center">Search the web, extract clean Markdown and generate reports with cited sources.</p>
 
 <p align="center">
-  <strong>Python 3.10+</strong> &nbsp;·&nbsp; <a href="#install">Quickstart</a> &nbsp;·&nbsp; <a href="farlook/__init__.py">Client reference</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/search">API docs</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/releases">Releases</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/sdks">All SDKs</a>
+  <strong>Python 3.10+</strong> &nbsp;·&nbsp; <a href="#install">Quickstart</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/blob/main/farlook/__init__.py">Client reference</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/search">API docs</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/releases">Releases</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/sdks">All SDKs</a>
 </p>
 
 ## Install
 
 ```bash
-python -m pip install https://github.com/farlookhq/farlook-python/releases/download/v0.2.0/farlook_sdk-0.2.0-py3-none-any.whl
+python -m pip install farlook-sdk
 ```
 
 ## Connect your workspace
