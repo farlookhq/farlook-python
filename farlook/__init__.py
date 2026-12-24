@@ -31,7 +31,11 @@ class Farlook:
         self._opener = build_opener(_NoRedirect())
 
     def _request(self, method, path, payload=None, idempotency_key=None):
-        headers = {"Authorization": f"Bearer {self._api_key}", "Accept": "application/json"}
+        headers = {
+            "Authorization": f"Bearer {self._api_key}",
+            "Accept": "application/json",
+            "User-Agent": "Farlook-Python/0.2.0 (+https://farlook.dev/docs)",
+        }
         data = None
         if payload is not None:
             data = json.dumps(payload).encode()
@@ -52,8 +56,20 @@ class Farlook:
     def search(self, query: str, *, idempotency_key=None, **options):
         return self._request("POST", "/v1/search", {"query": query, **options}, idempotency_key)
 
-    def extract(self, url: str, *, idempotency_key=None, **options):
+    def extract(self, url: str, *, snapshot_as_of: str | None = None, idempotency_key=None, **options):
+        if snapshot_as_of is not None:
+            options["snapshotAsOf"] = snapshot_as_of
         return self._request("POST", "/v1/extract", {"url": url, **options}, idempotency_key)
+
+    def contents(self, ids: list[str], snapshot_as_of: str, *, idempotency_key=None, **options):
+        return self._request("POST", "/v1/contents", {**options, "ids": ids, "snapshotAsOf": snapshot_as_of}, idempotency_key)
+
+    def rewind(self, url: str, snapshot_as_of: str | None = None, *, compare_as_of: str | None = None, idempotency_key=None, **options):
+        if snapshot_as_of is not None:
+            options["snapshotAsOf"] = snapshot_as_of
+        if compare_as_of is not None:
+            options["compareAsOf"] = compare_as_of
+        return self._request("POST", "/v1/rewind", {**options, "url": url}, idempotency_key)
 
     def batch_extract(self, urls: list[str], *, idempotency_key=None, **options):
         return self._request("POST", "/v1/batch-extract", {"urls": urls, **options}, idempotency_key)
