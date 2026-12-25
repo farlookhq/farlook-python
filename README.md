@@ -2,11 +2,17 @@
   <a href="https://farlook.dev"><img src="https://raw.githubusercontent.com/farlookhq/farlook-python/main/banner.png" width="100%" alt="Farlook for Python"></a>
 </p>
 
-<p align="center">Search the web, extract clean Markdown and generate reports with cited sources.</p>
-
 <p align="center">
   <strong>Python 3.10+</strong> &nbsp;·&nbsp; <a href="#install">Quickstart</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/blob/main/farlook/__init__.py">Client reference</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/search">API docs</a> &nbsp;·&nbsp; <a href="https://github.com/farlookhq/farlook-python/releases">Releases</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs/sdks">All SDKs</a>
 </p>
+
+With Farlook, you can find and read web pages in Python without writing a scraper for each site.
+
+- Search the web and get links with short excerpts.
+- Turn a page into Markdown or extract specific fields as JSON.
+- Read up to 20 URLs in one background job.
+- Compare two archived versions of a pricing page.
+- Generate a research report with links to the sources.
 
 ## Install
 
@@ -16,7 +22,7 @@ python -m pip install farlook-sdk
 
 ## Connect your workspace
 
-Create a [workspace key](https://farlook.dev/dashboard/keys) with the `usage` scope, then set these variables in your server environment:
+For the examples below, create a [workspace key](https://farlook.dev/dashboard/keys) with `usage` and `extract` access. Set these variables on your server:
 
 ```bash
 export FARLOOK_BASE_URL="https://farlook.dev"
@@ -41,7 +47,7 @@ print(f"{balance['plan']}: {balance['credits']} credits remaining")
 
 ## Extract Markdown
 
-With the `extract` scope, read a public page. This costs **1 credit** on success.
+Use the same client to get the PostgreSQL overview as Markdown. A successful request costs **1 credit**.
 
 ```python
 response = client.extract("https://www.postgresql.org/about/", formats=["markdown"])
@@ -67,9 +73,9 @@ Catch `FarlookError` to inspect the HTTP `status` and response `body`.
 
 ## Read a past version
 
-With the `extract` scope, pass `snapshotAsOf` (for example, `2025-01-01`) to
+With the `extract` scope, pass `snapshot_as_of` (for example, `2025-01-01`) to
 `extract` to read the latest available capture at or before 00:00 UTC
-on that date. Python uses `snapshot_as_of`. Missing captures never trigger a live fetch.
+on that date. If there's no capture, Farlook won't fetch the live page.
 Each timeline or returned page costs 1 credit. A comparison costs 2 credits.
 Generated summaries and semantic highlights together add at most 1 credit per page.
 
