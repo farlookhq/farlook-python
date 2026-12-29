@@ -1,6 +1,7 @@
 """Farlook API client."""
 
 import json
+import re
 from urllib.error import HTTPError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -18,6 +19,47 @@ class _NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class Data:
+    """Discover methods for this key and call one page at a time."""
+
+    def __init__(self, client: "Farlook"):
+        self._client = client
+
+    def _list(self, resource, filters):
+        if filters.keys() - {"category", "platform", "q", "limit", "cursor"}:
+            raise ValueError("Unknown catalog filter")
+        query = urlencode({k: v for k, v in filters.items() if v is not None})
+        return self._client._request("GET", f"/v1/data/{resource}" + ("?" + query if query else ""))
+
+    def categories(self, **filters):
+        return self._list("categories", filters)
+
+    def platforms(self, **filters):
+        return self._list("platforms", filters)
+
+    def methods(self, **filters):
+        return self._list("methods", filters)
+
+    def platform(self, platform: str):
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}", platform):
+            raise ValueError("Invalid platform")
+        return self._client._request("GET", f"/v1/data/platforms/{platform}")
+
+    @staticmethod
+    def _path(method_id: str) -> str:
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,39}\.[a-z][a-z0-9_]{0,79}", method_id):
+            raise ValueError("Expected platform.method")
+        return method_id.replace(".", "/")
+
+    def method(self, method_id: str):
+        return self._client._request("GET", "/v1/data/methods/" + self._path(method_id))
+
+    def call(self, method_id: str, params: dict, *, idempotency_key: str | None = None):
+        if not isinstance(params, dict):
+            raise ValueError("Data input must be a JSON object")
+        return self._client._request("POST", "/v1/data/" + self._path(method_id), params, idempotency_key)
+
+
 class Farlook:
     def __init__(self, api_key: str, base_url: str, timeout: float = 150):
         url = urlsplit(base_url)
@@ -29,12 +71,13 @@ class Farlook:
         self._base_url = base_url.rstrip("/")
         self._timeout = timeout
         self._opener = build_opener(_NoRedirect())
+        self.data = Data(self)
 
     def _request(self, method, path, payload=None, idempotency_key=None):
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Accept": "application/json",
-            "User-Agent": "Farlook-Python/0.2.0 (+https://farlook.dev/docs)",
+            "User-Agent": "Farlook-Python/0.3.0 (+https://farlook.dev/docs)",
         }
         data = None
         if payload is not None:
